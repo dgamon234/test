@@ -1,0 +1,14 @@
+name: Synthetic marker
+on: push
+permissions: {}
+jobs:
+  marker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write synthetic diagnostic
+        run: echo 'SERVICE_API_KEY=ghmon_canary_8172b5037e77d3de04221170905922f1' > marker.env
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-marker
+          path: marker.env
+          retention-days: 1
