@@ -1,0 +1,20 @@
+name: Surface provenance test
+on: push
+permissions: {}
+jobs:
+  marker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate inert markers
+        run: |
+          python3 - <<'FIXTURE'
+          import secrets
+          with open('artifact.env','w') as f:
+              print('SERVICE_API_KEY=ghmon_canary_'+secrets.token_hex(16),file=f)
+              print('SHARED_API_KEY=ghmon_canary_25a1801732d61a7b94c2f910193fcf0c',file=f)
+          FIXTURE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-provenance
+          path: artifact.env
+          retention-days: 1
